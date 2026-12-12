@@ -48,3 +48,16 @@ models:
         tests:
           - not_null
           - unique
+  - name: mart_siparis_ozellikleri
+    description: "Sipariş bazlı model özellikleri. Hedef: yuksek_karli (kâr medyanın üstündeyse 1)."
+    columns:
+      - name: siparis_id
+        tests:
+          - unique
+          - not_null
+      - name: yuksek_karli
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+              quote: false
